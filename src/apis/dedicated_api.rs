@@ -26,6 +26,7 @@ pub enum DedicatedServersListError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DedicatedServersPowerCreateError {
+    Status409(models::DedicatedBusy),
     UnknownValue(serde_json::Value),
 }
 
@@ -40,6 +41,7 @@ pub enum DedicatedServersRdnsCreateError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DedicatedServersReinstallCreateError {
+    Status409(models::DedicatedBusy),
     UnknownValue(serde_json::Value),
 }
 

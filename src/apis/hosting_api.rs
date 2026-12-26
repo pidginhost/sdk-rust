@@ -19,6 +19,8 @@ use super::{Error, configuration, ContentType};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum HostingHostingChangePasswordCreateError {
+    Status409(models::StaticApiError),
+    Status503(models::HostingChangePasswordUnavailable),
     UnknownValue(serde_json::Value),
 }
 
@@ -36,10 +38,173 @@ pub enum HostingHostingRetrieveError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`hosting_hosting_sites_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesCreateError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_deploys_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesDeploysCreateError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_deploys_retrieve`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesDeploysRetrieveError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_destroy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesDestroyError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_inventory_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesInventoryCreateError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_list`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesListError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_names_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesNamesCreateError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_names_destroy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesNamesDestroyError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_names_list`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesNamesListError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_names_prove_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesNamesProveCreateError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_partial_update`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesPartialUpdateError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_releases_activate_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesReleasesActivateCreateError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_releases_destroy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesReleasesDestroyError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_releases_list`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesReleasesListError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_retrieve`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesRetrieveError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_tokens_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesTokensCreateError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_tokens_destroy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesTokensDestroyError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`hosting_hosting_sites_tokens_list`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HostingHostingSitesTokensListError {
+    Status409(models::StaticApiError),
+    Status503(models::StaticApiError),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`hosting_hosting_upgrade_options_retrieve`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum HostingHostingUpgradeOptionsRetrieveError {
+    Status409(models::HostingPlanChangeProcessing),
     UnknownValue(serde_json::Value),
 }
 
@@ -52,12 +217,12 @@ pub enum HostingHostingUsageRetrieveError {
 
 
 /// Change the cPanel password for this hosting service.
-pub async fn hosting_hosting_change_password_create(configuration: &configuration::Configuration, id: &str, change_password_request: models::ChangePasswordRequest) -> Result<models::HostingChangePasswordResponse, Error<HostingHostingChangePasswordCreateError>> {
+pub async fn hosting_hosting_change_password_create(configuration: &configuration::Configuration, id: i32, change_password_request: models::ChangePasswordRequest) -> Result<models::HostingChangePasswordResponse, Error<HostingHostingChangePasswordCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id = id;
     let p_body_change_password_request = change_password_request;
 
-    let uri_str = format!("{}/api/hosting/hosting/{id}/change-password/", configuration.base_path, id=crate::apis::urlencode(p_path_id));
+    let uri_str = format!("{}/api/hosting/hosting/{id}/change-password/", configuration.base_path, id=p_path_id);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -98,16 +263,20 @@ pub async fn hosting_hosting_change_password_create(configuration: &configuratio
     }
 }
 
-/// List and manage cPanel/shared hosting services.
-pub async fn hosting_hosting_list(configuration: &configuration::Configuration, page: Option<i32>) -> Result<models::PaginatedHostingServiceList, Error<HostingHostingListError>> {
+/// List web hosting by default. Request static hosting explicitly while older clients expect cPanel.
+pub async fn hosting_hosting_list(configuration: &configuration::Configuration, page: Option<i32>, r#type: Option<&str>) -> Result<models::PaginatedHostingServiceList, Error<HostingHostingListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_page = page;
+    let p_query_type = r#type;
 
     let uri_str = format!("{}/api/hosting/hosting/", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_page {
         req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_type {
+        req_builder = req_builder.query(&[("type", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -146,12 +315,12 @@ pub async fn hosting_hosting_list(configuration: &configuration::Configuration, 
     }
 }
 
-/// List and manage cPanel/shared hosting services.
-pub async fn hosting_hosting_retrieve(configuration: &configuration::Configuration, id: &str) -> Result<models::HostingService, Error<HostingHostingRetrieveError>> {
+/// List web hosting by default. Request static hosting explicitly while older clients expect cPanel.
+pub async fn hosting_hosting_retrieve(configuration: &configuration::Configuration, id: i32) -> Result<models::HostingService, Error<HostingHostingRetrieveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id = id;
 
-    let uri_str = format!("{}/api/hosting/hosting/{id}/", configuration.base_path, id=crate::apis::urlencode(p_path_id));
+    let uri_str = format!("{}/api/hosting/hosting/{id}/", configuration.base_path, id=p_path_id);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -191,12 +360,799 @@ pub async fn hosting_hosting_retrieve(configuration: &configuration::Configurati
     }
 }
 
-/// List and manage cPanel/shared hosting services.
-pub async fn hosting_hosting_upgrade_options_retrieve(configuration: &configuration::Configuration, id: &str) -> Result<models::HostingUpgradeOptions, Error<HostingHostingUpgradeOptionsRetrieveError>> {
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_create(configuration: &configuration::Configuration, id: i32, add_static_site_request: models::AddStaticSiteRequest) -> Result<models::StaticSite, Error<HostingHostingSitesCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_id = id;
+    let p_body_add_static_site_request = add_static_site_request;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/", configuration.base_path, id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    req_builder = req_builder.json(&p_body_add_static_site_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticSite`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticSite`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_deploys_create(configuration: &configuration::Configuration, domain: &str, id: i32, open_static_deploy_request: models::OpenStaticDeployRequest) -> Result<models::StaticTicket, Error<HostingHostingSitesDeploysCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+    let p_body_open_static_deploy_request = open_static_deploy_request;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/deploys/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    req_builder = req_builder.json(&p_body_open_static_deploy_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticTicket`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticTicket`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesDeploysCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_deploys_retrieve(configuration: &configuration::Configuration, deploy_id: &str, domain: &str, id: i32) -> Result<models::StaticDeploy, Error<HostingHostingSitesDeploysRetrieveError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_deploy_id = deploy_id;
+    let p_path_domain = domain;
+    let p_path_id = id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/deploys/{deploy_id}/", configuration.base_path, deploy_id=crate::apis::urlencode(p_path_deploy_id), domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticDeploy`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticDeploy`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesDeploysRetrieveError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_destroy(configuration: &configuration::Configuration, domain: &str, id: i32) -> Result<(), Error<HostingHostingSitesDestroyError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesDestroyError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_inventory_create(configuration: &configuration::Configuration, domain: &str, id: i32) -> Result<models::StaticInventory, Error<HostingHostingSitesInventoryCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/inventory/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticInventory`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticInventory`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesInventoryCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_list(configuration: &configuration::Configuration, id: i32) -> Result<models::StaticSiteList, Error<HostingHostingSitesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id = id;
 
-    let uri_str = format!("{}/api/hosting/hosting/{id}/upgrade-options/", configuration.base_path, id=crate::apis::urlencode(p_path_id));
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/", configuration.base_path, id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticSiteList`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticSiteList`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesListError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_names_create(configuration: &configuration::Configuration, domain: &str, id: i32, add_static_name_request: models::AddStaticNameRequest) -> Result<models::StaticName, Error<HostingHostingSitesNamesCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+    let p_body_add_static_name_request = add_static_name_request;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/names/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    req_builder = req_builder.json(&p_body_add_static_name_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticName`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticName`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesNamesCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_names_destroy(configuration: &configuration::Configuration, domain: &str, id: i32, name: &str) -> Result<(), Error<HostingHostingSitesNamesDestroyError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+    let p_path_name = name;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/names/{name}/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id, name=crate::apis::urlencode(p_path_name));
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesNamesDestroyError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_names_list(configuration: &configuration::Configuration, domain: &str, id: i32) -> Result<models::StaticNameList, Error<HostingHostingSitesNamesListError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/names/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticNameList`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticNameList`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesNamesListError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_names_prove_create(configuration: &configuration::Configuration, domain: &str, id: i32, name: &str) -> Result<models::StaticName, Error<HostingHostingSitesNamesProveCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+    let p_path_name = name;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/names/{name}/prove/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id, name=crate::apis::urlencode(p_path_name));
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticName`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticName`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesNamesProveCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_partial_update(configuration: &configuration::Configuration, domain: &str, id: i32, patched_update_static_site_request: Option<models::PatchedUpdateStaticSiteRequest>) -> Result<models::StaticSite, Error<HostingHostingSitesPartialUpdateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+    let p_body_patched_update_static_site_request = patched_update_static_site_request;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    req_builder = req_builder.json(&p_body_patched_update_static_site_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticSite`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticSite`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesPartialUpdateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_releases_activate_create(configuration: &configuration::Configuration, domain: &str, id: i32, release_id: &str) -> Result<(), Error<HostingHostingSitesReleasesActivateCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+    let p_path_release_id = release_id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/releases/{release_id}/activate/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id, release_id=crate::apis::urlencode(p_path_release_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesReleasesActivateCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_releases_destroy(configuration: &configuration::Configuration, domain: &str, id: i32, release_id: &str) -> Result<(), Error<HostingHostingSitesReleasesDestroyError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+    let p_path_release_id = release_id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/releases/{release_id}/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id, release_id=crate::apis::urlencode(p_path_release_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesReleasesDestroyError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_releases_list(configuration: &configuration::Configuration, domain: &str, id: i32) -> Result<models::StaticReleaseList, Error<HostingHostingSitesReleasesListError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/releases/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticReleaseList`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticReleaseList`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesReleasesListError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_retrieve(configuration: &configuration::Configuration, domain: &str, id: i32) -> Result<models::StaticSite, Error<HostingHostingSitesRetrieveError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticSite`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticSite`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesRetrieveError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_tokens_create(configuration: &configuration::Configuration, domain: &str, id: i32, create_static_token_request: models::CreateStaticTokenRequest) -> Result<models::CreatedStaticToken, Error<HostingHostingSitesTokensCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+    let p_body_create_static_token_request = create_static_token_request;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/tokens/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    req_builder = req_builder.json(&p_body_create_static_token_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::CreatedStaticToken`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::CreatedStaticToken`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesTokensCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_tokens_destroy(configuration: &configuration::Configuration, domain: &str, id: i32, token_id: &str) -> Result<(), Error<HostingHostingSitesTokensDestroyError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+    let p_path_token_id = token_id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/tokens/{token_id}/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id, token_id=crate::apis::urlencode(p_path_token_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesTokensDestroyError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+pub async fn hosting_hosting_sites_tokens_list(configuration: &configuration::Configuration, domain: &str, id: i32) -> Result<models::StaticTokenList, Error<HostingHostingSitesTokensListError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_domain = domain;
+    let p_path_id = id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/sites/{domain}/tokens/", configuration.base_path, domain=crate::apis::urlencode(p_path_domain), id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::StaticTokenList`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::StaticTokenList`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<HostingHostingSitesTokensListError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// List web hosting by default. Request static hosting explicitly while older clients expect cPanel.
+pub async fn hosting_hosting_upgrade_options_retrieve(configuration: &configuration::Configuration, id: i32) -> Result<models::HostingUpgradeOptions, Error<HostingHostingUpgradeOptionsRetrieveError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_id = id;
+
+    let uri_str = format!("{}/api/hosting/hosting/{id}/upgrade-options/", configuration.base_path, id=p_path_id);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
@@ -236,12 +1192,12 @@ pub async fn hosting_hosting_upgrade_options_retrieve(configuration: &configurat
     }
 }
 
-/// List and manage cPanel/shared hosting services.
-pub async fn hosting_hosting_usage_retrieve(configuration: &configuration::Configuration, id: &str) -> Result<models::HostingUsage, Error<HostingHostingUsageRetrieveError>> {
+/// List web hosting by default. Request static hosting explicitly while older clients expect cPanel.
+pub async fn hosting_hosting_usage_retrieve(configuration: &configuration::Configuration, id: i32) -> Result<models::HostingUsage, Error<HostingHostingUsageRetrieveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id = id;
 
-    let uri_str = format!("{}/api/hosting/hosting/{id}/usage/", configuration.base_path, id=crate::apis::urlencode(p_path_id));
+    let uri_str = format!("{}/api/hosting/hosting/{id}/usage/", configuration.base_path, id=p_path_id);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {

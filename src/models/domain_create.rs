@@ -17,17 +17,17 @@ pub struct DomainCreate {
     #[serde(rename = "domain")]
     pub domain: String,
     /// List of 2-5 name-servers separated by comma.
-    #[serde(rename = "nameservers", skip_serializing_if = "Option::is_none")]
-    pub nameservers: Option<String>,
+    #[serde(rename = "nameservers")]
+    pub nameservers: String,
     #[serde(rename = "years", skip_serializing_if = "Option::is_none")]
     pub years: Option<i32>,
 }
 
 impl DomainCreate {
-    pub fn new(domain: String) -> DomainCreate {
+    pub fn new(domain: String, nameservers: String) -> DomainCreate {
         DomainCreate {
             domain,
-            nameservers: None,
+            nameservers,
             years: None,
         }
     }

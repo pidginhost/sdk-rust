@@ -151,6 +151,8 @@ pub enum KubernetesClustersKubeVersionUpgradeCreateError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum KubernetesClustersKubeconfigCreateError {
+    Status400(String),
+    Status503(String),
     UnknownValue(serde_json::Value),
 }
 
@@ -158,6 +160,8 @@ pub enum KubernetesClustersKubeconfigCreateError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum KubernetesClustersKubeconfigRetrieveError {
+    Status400(String),
+    Status503(String),
     UnknownValue(serde_json::Value),
 }
 
@@ -1023,7 +1027,7 @@ pub async fn kubernetes_clusters_httproutes_create(configuration: &configuration
     }
 }
 
-/// ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+/// Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 pub async fn kubernetes_clusters_httproutes_destroy(configuration: &configuration::Configuration, cluster_id: i32, id: &str) -> Result<(), Error<KubernetesClustersHttproutesDestroyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -1058,7 +1062,7 @@ pub async fn kubernetes_clusters_httproutes_destroy(configuration: &configuratio
     }
 }
 
-/// ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+/// Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 pub async fn kubernetes_clusters_httproutes_list(configuration: &configuration::Configuration, cluster_id: i32, page: Option<i32>) -> Result<models::PaginatedHttpRouteList, Error<KubernetesClustersHttproutesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;
@@ -1155,7 +1159,7 @@ pub async fn kubernetes_clusters_httproutes_partial_update(configuration: &confi
     }
 }
 
-/// ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+/// Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 pub async fn kubernetes_clusters_httproutes_retrieve(configuration: &configuration::Configuration, cluster_id: i32, id: &str) -> Result<models::HttpRoute, Error<KubernetesClustersHttproutesRetrieveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_cluster_id = cluster_id;

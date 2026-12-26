@@ -5,6 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **billing** | Option<[**models::ResourceBilling**](ResourceBilling.md)> |  | [readonly]
+**r#type** | **String** |  | [readonly]
+**panel** | **String** |  | [readonly]
+**operations** | **Vec<String>** |  | [readonly]
+**hosting** | Option<[**models::ServiceHostingStatus**](ServiceHostingStatus.md)> |  | [optional]
 **id** | **i32** |  | [readonly]
 **hostname** | **String** |  | [readonly]
 **status** | [**models::ServiceStatusEnum**](ServiceStatusEnum.md) |  | [readonly]

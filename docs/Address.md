@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **city** | Option<**String**> |  | [optional]
 **region** | Option<**String**> |  | [optional]
 **zipcode** | Option<**String**> |  | [optional]
-**address** | Option<**String**> |  | [optional]
+**address** | **String** |  | 
 **region_fk** | Option<**i32**> |  | [optional]
 **locality_fk** | Option<**i32**> |  | [optional]
 

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// HttpRoute : Serializer for HTTPRoute resources with automatic certificate issuance.
+/// HttpRoute : New routes use HTTP by default. Omit enable_tls on updates to keep the current listener.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct HttpRoute {
     #[serde(rename = "id")]
@@ -35,7 +35,7 @@ pub struct HttpRoute {
     /// Path prefix to match (default: /)
     #[serde(rename = "path_prefix", skip_serializing_if = "Option::is_none")]
     pub path_prefix: Option<String>,
-    /// Enable TLS termination with automatic certificate issuance
+    /// Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows.
     #[serde(rename = "enable_tls", skip_serializing_if = "Option::is_none")]
     pub enable_tls: Option<bool>,
     #[serde(rename = "status_ready", deserialize_with = "Option::deserialize")]
@@ -49,7 +49,7 @@ pub struct HttpRoute {
 }
 
 impl HttpRoute {
-    /// Serializer for HTTPRoute resources with automatic certificate issuance.
+    /// New routes use HTTP by default. Omit enable_tls on updates to keep the current listener.
     pub fn new(id: i32, name: String, hostnames: Vec<String>, backend_service_name: String, backend_service_port: i32, status_ready: Option<bool>, status_message: String, created: String, updated: String) -> HttpRoute {
         HttpRoute {
             id,

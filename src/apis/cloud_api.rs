@@ -26,6 +26,7 @@ pub enum CloudBucketsCreateError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CloudBucketsCredentialsRevealCreateError {
+    Status409(models::BucketBusy),
     UnknownValue(serde_json::Value),
 }
 
@@ -33,6 +34,8 @@ pub enum CloudBucketsCredentialsRevealCreateError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CloudBucketsCredentialsRotateCreateError {
+    Status409(models::BucketBusy),
+    Status502(models::BucketError),
     UnknownValue(serde_json::Value),
 }
 
@@ -75,6 +78,8 @@ pub enum CloudBucketsRetrieveError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CloudBucketsVisibilityCreateError {
+    Status409(models::BucketBusy),
+    Status502(models::BucketError),
     UnknownValue(serde_json::Value),
 }
 
@@ -923,6 +928,13 @@ pub enum CloudServersListError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`cloud_servers_modify_generation_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CloudServersModifyGenerationCreateError {
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`cloud_servers_modify_package_create`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1082,6 +1094,7 @@ pub enum CloudServersVolumesCreateError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CloudServersVolumesDestroyError {
+    Status409(models::VolumeBusy),
     UnknownValue(serde_json::Value),
 }
 
@@ -1133,6 +1146,7 @@ pub enum CloudStorageProductsRetrieveError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CloudVolumesAttachCreateError {
+    Status409(models::VolumeBusy),
     UnknownValue(serde_json::Value),
 }
 
@@ -1140,6 +1154,7 @@ pub enum CloudVolumesAttachCreateError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CloudVolumesDestroyError {
+    Status409(models::VolumeBusy),
     UnknownValue(serde_json::Value),
 }
 
@@ -1147,6 +1162,7 @@ pub enum CloudVolumesDestroyError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CloudVolumesDetachCreateError {
+    Status409(models::VolumeBusy),
     UnknownValue(serde_json::Value),
 }
 
@@ -7016,6 +7032,53 @@ pub async fn cloud_servers_list(configuration: &configuration::Configuration, pa
     } else {
         let content = resp.text().await?;
         let entity: Option<CloudServersListError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Move a server from shared to dedicated vCPUs, keeping its package. A running server stays online while it moves, then restarts once. The new price applies after the move. This cannot be reversed.
+pub async fn cloud_servers_modify_generation_create(configuration: &configuration::Configuration, id: i32, server_generation_upgrade_request: models::ServerGenerationUpgradeRequest) -> Result<models::ServerGenerationResponse, Error<CloudServersModifyGenerationCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_id = id;
+    let p_body_server_generation_upgrade_request = server_generation_upgrade_request;
+
+    let uri_str = format!("{}/api/cloud/servers/{id}/modify-generation/", configuration.base_path, id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    req_builder = req_builder.json(&p_body_server_generation_upgrade_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServerGenerationResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServerGenerationResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<CloudServersModifyGenerationCreateError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

@@ -11,11 +11,19 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// HostingService : Read-only serializer for shared/cPanel hosting services.
+/// HostingService : Read-only serializer for web and static hosting services.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct HostingService {
     #[serde(rename = "billing", deserialize_with = "Option::deserialize")]
     pub billing: Option<Box<models::ResourceBilling>>,
+    #[serde(rename = "type")]
+    pub r#type: String,
+    #[serde(rename = "panel")]
+    pub panel: String,
+    #[serde(rename = "operations")]
+    pub operations: Vec<String>,
+    #[serde(rename = "hosting", skip_serializing_if = "Option::is_none")]
+    pub hosting: Option<Box<models::ServiceHostingStatus>>,
     #[serde(rename = "id")]
     pub id: i32,
     #[serde(rename = "hostname")]
@@ -40,10 +48,14 @@ pub struct HostingService {
 }
 
 impl HostingService {
-    /// Read-only serializer for shared/cPanel hosting services.
-    pub fn new(billing: Option<models::ResourceBilling>, id: i32, hostname: String, status: models::ServiceStatusEnum, price: String, next_invoice: chrono::NaiveDate, created: String, billing_cycle: String, package_name: Option<String>, node_url: Option<String>, username: Option<String>) -> HostingService {
+    /// Read-only serializer for web and static hosting services.
+    pub fn new(billing: Option<models::ResourceBilling>, r#type: String, panel: String, operations: Vec<String>, id: i32, hostname: String, status: models::ServiceStatusEnum, price: String, next_invoice: chrono::NaiveDate, created: String, billing_cycle: String, package_name: Option<String>, node_url: Option<String>, username: Option<String>) -> HostingService {
         HostingService {
             billing: if let Some(x) = billing {Some(Box::new(x))} else {None},
+            r#type,
+            panel,
+            operations,
+            hosting: None,
             id,
             hostname,
             status,

@@ -15,12 +15,15 @@ use serde::{Deserialize, Serialize};
 pub struct DeactivateFreeDnsResponse {
     #[serde(rename = "message")]
     pub message: String,
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<String>,
 }
 
 impl DeactivateFreeDnsResponse {
     pub fn new(message: String) -> DeactivateFreeDnsResponse {
         DeactivateFreeDnsResponse {
             message,
+            warning: None,
         }
     }
 }

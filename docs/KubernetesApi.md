@@ -417,7 +417,7 @@ Name | Type | Description  | Required | Notes
 > kubernetes_clusters_httproutes_destroy(cluster_id, id)
 
 
-ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
 ### Parameters
 
@@ -448,7 +448,7 @@ Name | Type | Description  | Required | Notes
 > models::PaginatedHttpRouteList kubernetes_clusters_httproutes_list(cluster_id, page)
 
 
-ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
 ### Parameters
 
@@ -511,7 +511,7 @@ Name | Type | Description  | Required | Notes
 > models::HttpRoute kubernetes_clusters_httproutes_retrieve(cluster_id, id)
 
 
-ViewSet for managing HTTPRoute resources.  HTTPRoutes expose HTTP/HTTPS services through the Gateway with optional automatic TLS certificate issuance.
+Manage HTTP routes through the Gateway.  New routes use HTTP by default. To use HTTPS, first add a listener named https with your own certificate, then set enable_tls to true.
 
 ### Parameters
 

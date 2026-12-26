@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **backend_service_port** | **i32** | Port of the backend Service | 
 **backend_namespace** | Option<**String**> | Namespace of the backend Service | [optional][default to default]
 **path_prefix** | Option<**String**> | Path prefix to match (default: /) | [optional][default to /]
-**enable_tls** | Option<**bool**> | Enable TLS termination with automatic certificate issuance | [optional][default to true]
+**enable_tls** | Option<**bool**> | Attach the route to the Gateway listener named https. New clusters do not have one: add it with your own certificate first, as the cluster documentation shows. | [optional]
 **status_ready** | Option<**bool**> |  | [readonly]
 **status_message** | **String** |  | [readonly]
 **created** | **String** |  | [readonly]

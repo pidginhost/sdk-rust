@@ -21,8 +21,8 @@ pub struct AddressRequest {
     pub region: Option<String>,
     #[serde(rename = "zipcode", skip_serializing_if = "Option::is_none")]
     pub zipcode: Option<String>,
-    #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
-    pub address: Option<String>,
+    #[serde(rename = "address")]
+    pub address: String,
     #[serde(rename = "region_fk", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub region_fk: Option<Option<i32>>,
     #[serde(rename = "locality_fk", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
@@ -30,13 +30,13 @@ pub struct AddressRequest {
 }
 
 impl AddressRequest {
-    pub fn new(country: models::CountryEnum) -> AddressRequest {
+    pub fn new(country: models::CountryEnum, address: String) -> AddressRequest {
         AddressRequest {
             country,
             city: None,
             region: None,
             zipcode: None,
-            address: None,
+            address,
             region_fk: None,
             locality_fk: None,
         }

@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ConnectVmRequest {
-    /// VM resource PK or hostname
+    /// VM resource PK
     #[serde(rename = "server")]
     pub server: i32,
 }
