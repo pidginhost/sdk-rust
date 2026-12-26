@@ -21,14 +21,26 @@ pub struct DomainCreateRequest {
     pub nameservers: String,
     #[serde(rename = "years", skip_serializing_if = "Option::is_none")]
     pub years: Option<i32>,
+    #[serde(rename = "contact")]
+    pub contact: Box<models::DomainRegistrantRequest>,
+    #[serde(rename = "technical")]
+    pub technical: Box<models::DomainRegistrantRequest>,
+    #[serde(rename = "admin")]
+    pub admin: Box<models::DomainRegistrantRequest>,
+    #[serde(rename = "billing")]
+    pub billing: Box<models::DomainRegistrantRequest>,
 }
 
 impl DomainCreateRequest {
-    pub fn new(domain: String, nameservers: String) -> DomainCreateRequest {
+    pub fn new(domain: String, nameservers: String, contact: models::DomainRegistrantRequest, technical: models::DomainRegistrantRequest, admin: models::DomainRegistrantRequest, billing: models::DomainRegistrantRequest) -> DomainCreateRequest {
         DomainCreateRequest {
             domain,
             nameservers,
             years: None,
+            contact: Box::new(contact),
+            technical: Box::new(technical),
+            admin: Box::new(admin),
+            billing: Box::new(billing),
         }
     }
 }

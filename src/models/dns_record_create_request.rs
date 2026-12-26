@@ -38,7 +38,7 @@ pub struct DnsRecordCreateRequest {
     /// TXT record data.
     #[serde(rename = "txtdata", skip_serializing_if = "Option::is_none")]
     pub txtdata: Option<String>,
-    /// Unencoded TXT value.
+    /// 1 when txtdata is plain text, 0 when it is already in zone file format (TXT).
     #[serde(rename = "unencoded", skip_serializing_if = "Option::is_none")]
     pub unencoded: Option<String>,
     /// SRV target host.

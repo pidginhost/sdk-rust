@@ -511,7 +511,7 @@ pub async fn billing_invoices_pay_with_funds_create(configuration: &configuratio
     }
 }
 
-/// Download invoice PDF. Use ?type=proforma or ?type=fiscal.
+/// Download the invoice as a PDF: the fiscal invoice once it is issued, the proforma before that.
 pub async fn billing_invoices_pdf_retrieve(configuration: &configuration::Configuration, id: &str) -> Result<reqwest::Response, Error<BillingInvoicesPdfRetrieveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id = id;

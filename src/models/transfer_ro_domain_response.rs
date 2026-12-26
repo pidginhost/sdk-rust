@@ -12,15 +12,15 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct RenewDomain {
-    #[serde(rename = "years")]
-    pub years: i32,
+pub struct TransferRoDomainResponse {
+    #[serde(rename = "success")]
+    pub success: bool,
 }
 
-impl RenewDomain {
-    pub fn new(years: i32) -> RenewDomain {
-        RenewDomain {
-            years,
+impl TransferRoDomainResponse {
+    pub fn new(success: bool) -> TransferRoDomainResponse {
+        TransferRoDomainResponse {
+            success,
         }
     }
 }

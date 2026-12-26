@@ -3616,10 +3616,10 @@ Name | Type | Description  | Required | Notes
 
 ## cloud_server_packages_by_generation_retrieve
 
-> models::ServerProduct cloud_server_packages_by_generation_retrieve()
+> std::collections::HashMap<String, Vec<models::GenerationPackage>> cloud_server_packages_by_generation_retrieve()
 
 
-List of available server products
+List the packages of every hardware generation with their prices, keyed by generation slug.
 
 ### Parameters
 
@@ -3627,7 +3627,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**models::ServerProduct**](ServerProduct.md)
+[**std::collections::HashMap<String, Vec<models::GenerationPackage>>**](Vec.md)
 
 ### Authorization
 

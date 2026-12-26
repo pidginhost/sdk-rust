@@ -267,7 +267,7 @@ Name | Type | Description  | Required | Notes
 > std::path::PathBuf billing_invoices_pdf_retrieve(id)
 
 
-Download invoice PDF. Use ?type=proforma or ?type=fiscal.
+Download the invoice as a PDF: the fiscal invoice once it is issued, the proforma before that.
 
 ### Parameters
 

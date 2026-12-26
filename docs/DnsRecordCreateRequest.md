@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **exchange** | Option<**String**> | Mail exchange host (MX). | [optional]
 **preference** | Option<**i32**> | MX preference / priority. | [optional]
 **txtdata** | Option<**String**> | TXT record data. | [optional]
-**unencoded** | Option<**String**> | Unencoded TXT value. | [optional]
+**unencoded** | Option<**String**> | 1 when txtdata is plain text, 0 when it is already in zone file format (TXT). | [optional]
 **target** | Option<**String**> | SRV target host. | [optional]
 **priority** | Option<**i32**> | SRV priority. | [optional]
 **weight** | Option<**i32**> | SRV weight. | [optional]

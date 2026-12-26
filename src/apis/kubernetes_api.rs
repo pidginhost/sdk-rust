@@ -527,6 +527,7 @@ pub enum KubernetesClustersUpgradeFeatureCreateError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum KubernetesClustersUpgradeLbCreateError {
+    Status409(models::LbUpgradeConflictResponse),
     UnknownValue(serde_json::Value),
 }
 

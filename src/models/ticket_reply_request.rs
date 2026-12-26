@@ -15,15 +15,12 @@ use serde::{Deserialize, Serialize};
 pub struct TicketReplyRequest {
     #[serde(rename = "message")]
     pub message: String,
-    #[serde(rename = "attachment", skip_serializing_if = "Option::is_none")]
-    pub attachment: Option<std::path::PathBuf>,
 }
 
 impl TicketReplyRequest {
     pub fn new(message: String) -> TicketReplyRequest {
         TicketReplyRequest {
             message,
-            attachment: None,
         }
     }
 }

@@ -12,20 +12,15 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct TransferRoDomain {
-    /// Domain with tld, ex: example.com
-    #[serde(rename = "domain")]
-    pub domain: String,
-    /// Auth code
-    #[serde(rename = "auth_code")]
-    pub auth_code: String,
+pub struct RenewDomainResponse {
+    #[serde(rename = "status")]
+    pub status: String,
 }
 
-impl TransferRoDomain {
-    pub fn new(domain: String, auth_code: String) -> TransferRoDomain {
-        TransferRoDomain {
-            domain,
-            auth_code,
+impl RenewDomainResponse {
+    pub fn new(status: String) -> RenewDomainResponse {
+        RenewDomainResponse {
+            status,
         }
     }
 }

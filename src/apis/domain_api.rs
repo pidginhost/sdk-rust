@@ -692,7 +692,7 @@ pub async fn domain_domain_partial_update(configuration: &configuration::Configu
 }
 
 /// Manage your domains
-pub async fn domain_domain_renew_create(configuration: &configuration::Configuration, domain: &str, renew_domain_request: models::RenewDomainRequest) -> Result<models::RenewDomain, Error<DomainDomainRenewCreateError>> {
+pub async fn domain_domain_renew_create(configuration: &configuration::Configuration, domain: &str, renew_domain_request: models::RenewDomainRequest) -> Result<models::RenewDomainResponse, Error<DomainDomainRenewCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_domain = domain;
     let p_body_renew_domain_request = renew_domain_request;
@@ -728,8 +728,8 @@ pub async fn domain_domain_renew_create(configuration: &configuration::Configura
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RenewDomain`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RenewDomain`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RenewDomainResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RenewDomainResponse`")))),
         }
     } else {
         let content = resp.text().await?;
@@ -784,7 +784,7 @@ pub async fn domain_domain_retrieve(configuration: &configuration::Configuration
 }
 
 /// Manage your domains
-pub async fn domain_domain_transfer_ro_domain_create(configuration: &configuration::Configuration, transfer_ro_domain_request: models::TransferRoDomainRequest) -> Result<models::TransferRoDomain, Error<DomainDomainTransferRoDomainCreateError>> {
+pub async fn domain_domain_transfer_ro_domain_create(configuration: &configuration::Configuration, transfer_ro_domain_request: models::TransferRoDomainRequest) -> Result<models::TransferRoDomainResponse, Error<DomainDomainTransferRoDomainCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_transfer_ro_domain_request = transfer_ro_domain_request;
 
@@ -819,8 +819,8 @@ pub async fn domain_domain_transfer_ro_domain_create(configuration: &configurati
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TransferRoDomain`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TransferRoDomain`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TransferRoDomainResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TransferRoDomainResponse`")))),
         }
     } else {
         let content = resp.text().await?;

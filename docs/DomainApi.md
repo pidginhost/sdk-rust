@@ -370,7 +370,7 @@ Name | Type | Description  | Required | Notes
 
 ## domain_domain_renew_create
 
-> models::RenewDomain domain_domain_renew_create(domain, renew_domain_request)
+> models::RenewDomainResponse domain_domain_renew_create(domain, renew_domain_request)
 
 
 Manage your domains
@@ -385,7 +385,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::RenewDomain**](RenewDomain.md)
+[**models::RenewDomainResponse**](RenewDomainResponse.md)
 
 ### Authorization
 
@@ -431,7 +431,7 @@ Name | Type | Description  | Required | Notes
 
 ## domain_domain_transfer_ro_domain_create
 
-> models::TransferRoDomain domain_domain_transfer_ro_domain_create(transfer_ro_domain_request)
+> models::TransferRoDomainResponse domain_domain_transfer_ro_domain_create(transfer_ro_domain_request)
 
 
 Manage your domains
@@ -445,7 +445,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::TransferRoDomain**](TransferRoDomain.md)
+[**models::TransferRoDomainResponse**](TransferRoDomainResponse.md)
 
 ### Authorization
 

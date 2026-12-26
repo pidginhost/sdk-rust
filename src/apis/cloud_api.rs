@@ -6398,8 +6398,8 @@ pub async fn cloud_private_networks_update(configuration: &configuration::Config
     }
 }
 
-/// List of available server products
-pub async fn cloud_server_packages_by_generation_retrieve(configuration: &configuration::Configuration, ) -> Result<models::ServerProduct, Error<CloudServerPackagesByGenerationRetrieveError>> {
+/// List the packages of every hardware generation with their prices, keyed by generation slug.
+pub async fn cloud_server_packages_by_generation_retrieve(configuration: &configuration::Configuration, ) -> Result<std::collections::HashMap<String, Vec<models::GenerationPackage>>, Error<CloudServerPackagesByGenerationRetrieveError>> {
 
     let uri_str = format!("{}/api/cloud/server-packages/by-generation/", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -6431,8 +6431,8 @@ pub async fn cloud_server_packages_by_generation_retrieve(configuration: &config
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServerProduct`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServerProduct`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `std::collections::HashMap&lt;String, Vec&lt;models::GenerationPackage&gt;&gt;`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `std::collections::HashMap&lt;String, Vec&lt;models::GenerationPackage&gt;&gt;`")))),
         }
     } else {
         let content = resp.text().await?;

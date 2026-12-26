@@ -23,8 +23,6 @@ pub struct TicketCreateRequest {
     pub service_id: Option<Option<i32>>,
     #[serde(rename = "message")]
     pub message: String,
-    #[serde(rename = "attachment", skip_serializing_if = "Option::is_none")]
-    pub attachment: Option<std::path::PathBuf>,
 }
 
 impl TicketCreateRequest {
@@ -35,7 +33,6 @@ impl TicketCreateRequest {
             priority: None,
             service_id: None,
             message,
-            attachment: None,
         }
     }
 }
