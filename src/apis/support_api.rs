@@ -13,6 +13,8 @@ use reqwest;
 use serde::{Deserialize, Serialize, de::Error as _};
 use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
+use tokio::fs::File as TokioFile;
+use tokio_util::codec::{BytesCodec, FramedRead};
 
 
 /// struct for typed errors of method [`support_departments_list`]
@@ -161,9 +163,14 @@ pub async fn support_tickets_close_create(configuration: &configuration::Configu
 }
 
 /// Create a new support ticket.
-pub async fn support_tickets_create(configuration: &configuration::Configuration, ticket_create_request: models::TicketCreateRequest) -> Result<models::TicketDetail, Error<SupportTicketsCreateError>> {
+pub async fn support_tickets_create(configuration: &configuration::Configuration, subject: &str, department: i32, message: &str, priority: Option<models::TicketCreatePriorityEnum>, service_id: Option<i32>, attachment: Option<std::path::PathBuf>) -> Result<models::TicketDetail, Error<SupportTicketsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
-    let p_body_ticket_create_request = ticket_create_request;
+    let p_form_subject = subject;
+    let p_form_department = department;
+    let p_form_message = message;
+    let p_form_priority = priority;
+    let p_form_service_id = service_id;
+    let p_form_attachment = attachment;
 
     let uri_str = format!("{}/api/support/tickets/", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
@@ -179,7 +186,25 @@ pub async fn support_tickets_create(configuration: &configuration::Configuration
         };
         req_builder = req_builder.header("Authorization", value);
     };
-    req_builder = req_builder.json(&p_body_ticket_create_request);
+    let mut multipart_form = reqwest::multipart::Form::new();
+    multipart_form = multipart_form.text("subject", p_form_subject.to_string());
+    multipart_form = multipart_form.text("department", p_form_department.to_string());
+    if let Some(param_value) = p_form_priority {
+        multipart_form = multipart_form.text("priority", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_service_id {
+        multipart_form = multipart_form.text("service_id", param_value.to_string());
+    }
+    multipart_form = multipart_form.text("message", p_form_message.to_string());
+    if let Some(ref param_value) = p_form_attachment {
+                let file = TokioFile::open(param_value).await?;
+                let length = file.metadata().await?.len();
+                let stream = FramedRead::new(file, BytesCodec::new());
+                let file_name = param_value.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+                let file_part = reqwest::multipart::Part::stream_with_length(reqwest::Body::wrap_stream(stream), length).file_name(file_name);
+                multipart_form = multipart_form.part("attachment", file_part);
+    }
+    req_builder = req_builder.multipart(multipart_form);
 
     let req = req_builder.build()?;
     let resp = configuration.client.execute(req).await?;
@@ -335,10 +360,11 @@ pub async fn support_tickets_reopen_create(configuration: &configuration::Config
 }
 
 /// Reply to a ticket.
-pub async fn support_tickets_reply_create(configuration: &configuration::Configuration, id: &str, ticket_reply_request: models::TicketReplyRequest) -> Result<models::TicketReplyResponse, Error<SupportTicketsReplyCreateError>> {
+pub async fn support_tickets_reply_create(configuration: &configuration::Configuration, id: &str, message: &str, attachment: Option<std::path::PathBuf>) -> Result<models::TicketReplyResponse, Error<SupportTicketsReplyCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id = id;
-    let p_body_ticket_reply_request = ticket_reply_request;
+    let p_form_message = message;
+    let p_form_attachment = attachment;
 
     let uri_str = format!("{}/api/support/tickets/{id}/reply/", configuration.base_path, id=crate::apis::urlencode(p_path_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
@@ -354,7 +380,17 @@ pub async fn support_tickets_reply_create(configuration: &configuration::Configu
         };
         req_builder = req_builder.header("Authorization", value);
     };
-    req_builder = req_builder.json(&p_body_ticket_reply_request);
+    let mut multipart_form = reqwest::multipart::Form::new();
+    multipart_form = multipart_form.text("message", p_form_message.to_string());
+    if let Some(ref param_value) = p_form_attachment {
+                let file = TokioFile::open(param_value).await?;
+                let length = file.metadata().await?.len();
+                let stream = FramedRead::new(file, BytesCodec::new());
+                let file_name = param_value.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+                let file_part = reqwest::multipart::Part::stream_with_length(reqwest::Body::wrap_stream(stream), length).file_name(file_name);
+                multipart_form = multipart_form.part("attachment", file_part);
+    }
+    req_builder = req_builder.multipart(multipart_form);
 
     let req = req_builder.build()?;
     let resp = configuration.client.execute(req).await?;

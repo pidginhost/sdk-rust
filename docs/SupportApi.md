@@ -74,7 +74,7 @@ Name | Type | Description  | Required | Notes
 
 ## support_tickets_create
 
-> models::TicketDetail support_tickets_create(ticket_create_request)
+> models::TicketDetail support_tickets_create(subject, department, message, priority, service_id, attachment)
 
 
 Create a new support ticket.
@@ -84,7 +84,12 @@ Create a new support ticket.
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
-**ticket_create_request** | [**TicketCreateRequest**](TicketCreateRequest.md) |  | [required] |
+**subject** | **String** |  | [required] |
+**department** | **i32** |  | [required] |
+**message** | **String** |  | [required] |
+**priority** | Option<[**models::TicketCreatePriorityEnum**](TicketCreatePriorityEnum.md)> |  |  |[default to low]
+**service_id** | Option<**i32**> |  |  |
+**attachment** | Option<**std::path::PathBuf**> |  |  |
 
 ### Return type
 
@@ -96,7 +101,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json, multipart/form-data
+- **Content-Type**: multipart/form-data
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -195,7 +200,7 @@ Name | Type | Description  | Required | Notes
 
 ## support_tickets_reply_create
 
-> models::TicketReplyResponse support_tickets_reply_create(id, ticket_reply_request)
+> models::TicketReplyResponse support_tickets_reply_create(id, message, attachment)
 
 
 Reply to a ticket.
@@ -206,7 +211,8 @@ Reply to a ticket.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
-**ticket_reply_request** | [**TicketReplyRequest**](TicketReplyRequest.md) |  | [required] |
+**message** | **String** |  | [required] |
+**attachment** | Option<**std::path::PathBuf**> |  |  |
 
 ### Return type
 
@@ -218,7 +224,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json, multipart/form-data
+- **Content-Type**: multipart/form-data
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

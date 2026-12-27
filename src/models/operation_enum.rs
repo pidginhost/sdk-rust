@@ -11,8 +11,8 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// OperationEnum : * `added` - Added funds * `used` - Used funds for payment * `refunded` - Refunded funds * `recalculated` - Funds adjustment * `used_for_apps` - Used funds for Apps * `used_for_cloud` - Used funds for cloud services * `used_for_cloud_provision` - Used funds for cloud provision * `downgrade_credit` - Downgrade credit * `referral_reward` - Referral reward * `used_for_wishlist` - Used funds for domain wishlist
-/// * `added` - Added funds * `used` - Used funds for payment * `refunded` - Refunded funds * `recalculated` - Funds adjustment * `used_for_apps` - Used funds for Apps * `used_for_cloud` - Used funds for cloud services * `used_for_cloud_provision` - Used funds for cloud provision * `downgrade_credit` - Downgrade credit * `referral_reward` - Referral reward * `used_for_wishlist` - Used funds for domain wishlist
+/// OperationEnum : * `added` - Added funds * `used` - Used funds for payment * `refunded` - Refunded funds * `refund_hold` - Reserved for card refund * `refund_release` - Card refund reservation released * `recalculated` - Funds adjustment * `used_for_apps` - Used funds for Apps * `used_for_cloud` - Used funds for cloud services * `used_for_cloud_provision` - Used funds for cloud provision * `downgrade_credit` - Downgrade credit * `referral_reward` - Referral reward * `used_for_wishlist` - Used funds for domain wishlist
+/// * `added` - Added funds * `used` - Used funds for payment * `refunded` - Refunded funds * `refund_hold` - Reserved for card refund * `refund_release` - Card refund reservation released * `recalculated` - Funds adjustment * `used_for_apps` - Used funds for Apps * `used_for_cloud` - Used funds for cloud services * `used_for_cloud_provision` - Used funds for cloud provision * `downgrade_credit` - Downgrade credit * `referral_reward` - Referral reward * `used_for_wishlist` - Used funds for domain wishlist
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum OperationEnum {
     #[serde(rename = "added")]
@@ -21,6 +21,10 @@ pub enum OperationEnum {
     Used,
     #[serde(rename = "refunded")]
     Refunded,
+    #[serde(rename = "refund_hold")]
+    RefundHold,
+    #[serde(rename = "refund_release")]
+    RefundRelease,
     #[serde(rename = "recalculated")]
     Recalculated,
     #[serde(rename = "used_for_apps")]
@@ -44,6 +48,8 @@ impl std::fmt::Display for OperationEnum {
             Self::Added => write!(f, "added"),
             Self::Used => write!(f, "used"),
             Self::Refunded => write!(f, "refunded"),
+            Self::RefundHold => write!(f, "refund_hold"),
+            Self::RefundRelease => write!(f, "refund_release"),
             Self::Recalculated => write!(f, "recalculated"),
             Self::UsedForApps => write!(f, "used_for_apps"),
             Self::UsedForCloud => write!(f, "used_for_cloud"),

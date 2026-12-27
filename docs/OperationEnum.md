@@ -7,6 +7,8 @@
 | Added | added |
 | Used | used |
 | Refunded | refunded |
+| RefundHold | refund_hold |
+| RefundRelease | refund_release |
 | Recalculated | recalculated |
 | UsedForApps | used_for_apps |
 | UsedForCloud | used_for_cloud |
