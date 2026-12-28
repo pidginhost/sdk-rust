@@ -23,16 +23,23 @@ pub struct StaticRelease {
     pub note: String,
     #[serde(rename = "live")]
     pub live: bool,
+    /// Space an earlier version takes by itself. Null when the panel does not report it.
+    #[serde(rename = "stored_bytes", deserialize_with = "Option::deserialize")]
+    pub stored_bytes: Option<i64>,
+    #[serde(rename = "incomplete")]
+    pub incomplete: bool,
 }
 
 impl StaticRelease {
-    pub fn new(id: String, created_at: String, size: i64, note: String, live: bool) -> StaticRelease {
+    pub fn new(id: String, created_at: String, size: i64, note: String, live: bool, stored_bytes: Option<i64>, incomplete: bool) -> StaticRelease {
         StaticRelease {
             id,
             created_at,
             size,
             note,
             live,
+            stored_bytes,
+            incomplete,
         }
     }
 }

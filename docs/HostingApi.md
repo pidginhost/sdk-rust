@@ -7,6 +7,8 @@ Method | HTTP request | Description
 [**hosting_hosting_change_password_create**](HostingApi.md#hosting_hosting_change_password_create) | **POST** /api/hosting/hosting/{id}/change-password/ | 
 [**hosting_hosting_list**](HostingApi.md#hosting_hosting_list) | **GET** /api/hosting/hosting/ | 
 [**hosting_hosting_retrieve**](HostingApi.md#hosting_hosting_retrieve) | **GET** /api/hosting/hosting/{id}/ | 
+[**hosting_hosting_revisions_retrieve**](HostingApi.md#hosting_hosting_revisions_retrieve) | **GET** /api/hosting/hosting/{id}/revisions/ | 
+[**hosting_hosting_revisions_update**](HostingApi.md#hosting_hosting_revisions_update) | **PUT** /api/hosting/hosting/{id}/revisions/ | 
 [**hosting_hosting_sites_create**](HostingApi.md#hosting_hosting_sites_create) | **POST** /api/hosting/hosting/{id}/sites/ | 
 [**hosting_hosting_sites_deploys_create**](HostingApi.md#hosting_hosting_sites_deploys_create) | **POST** /api/hosting/hosting/{id}/sites/{domain}/deploys/ | 
 [**hosting_hosting_sites_deploys_retrieve**](HostingApi.md#hosting_hosting_sites_deploys_retrieve) | **GET** /api/hosting/hosting/{id}/sites/{domain}/deploys/{deploy_id}/ | 
@@ -117,6 +119,67 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## hosting_hosting_revisions_retrieve
+
+> models::StaticRevisions hosting_hosting_revisions_retrieve(id)
+
+
+Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **i32** |  | [required] |
+
+### Return type
+
+[**models::StaticRevisions**](StaticRevisions.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## hosting_hosting_revisions_update
+
+> models::StaticRevisions hosting_hosting_revisions_update(id, change_static_revisions_request)
+
+
+Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **i32** |  | [required] |
+**change_static_revisions_request** | [**ChangeStaticRevisionsRequest**](ChangeStaticRevisionsRequest.md) |  | [required] |
+
+### Return type
+
+[**models::StaticRevisions**](StaticRevisions.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -470,7 +533,7 @@ Name | Type | Description  | Required | Notes
 
 ## hosting_hosting_sites_releases_activate_create
 
-> hosting_hosting_sites_releases_activate_create(domain, id, release_id)
+> hosting_hosting_sites_releases_activate_create(domain, id, release_id, activate_static_release_request)
 
 
 Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
@@ -483,6 +546,7 @@ Name | Type | Description  | Required | Notes
 **domain** | **String** |  | [required] |
 **id** | **i32** |  | [required] |
 **release_id** | **String** |  | [required] |
+**activate_static_release_request** | Option<[**ActivateStaticReleaseRequest**](ActivateStaticReleaseRequest.md)> |  |  |
 
 ### Return type
 
@@ -494,7 +558,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
