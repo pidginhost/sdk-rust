@@ -12,24 +12,16 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct InboundRouteCreateRequest {
-    #[serde(rename = "pattern")]
-    pub pattern: String,
-    #[serde(rename = "mode")]
-    pub mode: models::ModeEnum,
-    #[serde(rename = "webhook_url", skip_serializing_if = "Option::is_none")]
-    pub webhook_url: Option<String>,
-    #[serde(rename = "forward_to", skip_serializing_if = "Option::is_none")]
-    pub forward_to: Option<String>,
+pub struct RemoveExternalDomainRequest {
+    /// A domain you added, or one that still waits for proof.
+    #[serde(rename = "domain")]
+    pub domain: String,
 }
 
-impl InboundRouteCreateRequest {
-    pub fn new(pattern: String, mode: models::ModeEnum) -> InboundRouteCreateRequest {
-        InboundRouteCreateRequest {
-            pattern,
-            mode,
-            webhook_url: None,
-            forward_to: None,
+impl RemoveExternalDomainRequest {
+    pub fn new(domain: String) -> RemoveExternalDomainRequest {
+        RemoveExternalDomainRequest {
+            domain,
         }
     }
 }

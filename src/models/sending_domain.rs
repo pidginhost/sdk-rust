@@ -25,22 +25,32 @@ pub struct SendingDomain {
     pub use_inbound: bool,
     #[serde(rename = "dkim_selector")]
     pub dkim_selector: String,
+    /// Required. TXT value for <dkim_selector>._domainkey.<name>.
     #[serde(rename = "dkim_record")]
     pub dkim_record: String,
+    #[serde(rename = "dkim_previous_selector")]
+    pub dkim_previous_selector: String,
+    #[serde(rename = "dkim_previous_retire_at", deserialize_with = "Option::deserialize")]
+    pub dkim_previous_retire_at: Option<String>,
+    /// Required. CNAME target for psrp.<name>.
+    #[serde(rename = "return_path_record")]
+    pub return_path_record: String,
+    /// Always empty. Keep your own SPF record as it is.
     #[serde(rename = "spf_record")]
     pub spf_record: String,
+    /// Optional. TXT value for _dmarc.<name> if neither it nor a parent domain has a DMARC policy.
     #[serde(rename = "dmarc_record")]
     pub dmarc_record: String,
     #[serde(rename = "verified_at", deserialize_with = "Option::deserialize")]
     pub verified_at: Option<String>,
     #[serde(rename = "last_check_at", deserialize_with = "Option::deserialize")]
     pub last_check_at: Option<String>,
-    #[serde(rename = "last_check_errors", deserialize_with = "Option::deserialize")]
-    pub last_check_errors: Option<serde_json::Value>,
+    #[serde(rename = "last_check_errors")]
+    pub last_check_errors: Vec<String>,
 }
 
 impl SendingDomain {
-    pub fn new(id: i32, name: String, status: models::SendingDomainStatusEnum, dns_source: models::DnsSourceEnum, use_inbound: bool, dkim_selector: String, dkim_record: String, spf_record: String, dmarc_record: String, verified_at: Option<String>, last_check_at: Option<String>, last_check_errors: Option<serde_json::Value>) -> SendingDomain {
+    pub fn new(id: i32, name: String, status: models::SendingDomainStatusEnum, dns_source: models::DnsSourceEnum, use_inbound: bool, dkim_selector: String, dkim_record: String, dkim_previous_selector: String, dkim_previous_retire_at: Option<String>, return_path_record: String, spf_record: String, dmarc_record: String, verified_at: Option<String>, last_check_at: Option<String>, last_check_errors: Vec<String>) -> SendingDomain {
         SendingDomain {
             id,
             name,
@@ -49,6 +59,9 @@ impl SendingDomain {
             use_inbound,
             dkim_selector,
             dkim_record,
+            dkim_previous_selector,
+            dkim_previous_retire_at,
+            return_path_record,
             spf_record,
             dmarc_record,
             verified_at,

@@ -11,12 +11,14 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EmailSendResponseStatusEnum : * `queued` - queued
-/// * `queued` - queued
+/// EmailSendResponseStatusEnum : * `queued` - queued * `partial` - partial
+/// * `queued` - queued * `partial` - partial
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum EmailSendResponseStatusEnum {
     #[serde(rename = "queued")]
     Queued,
+    #[serde(rename = "partial")]
+    Partial,
 
 }
 
@@ -24,6 +26,7 @@ impl std::fmt::Display for EmailSendResponseStatusEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
             Self::Queued => write!(f, "queued"),
+            Self::Partial => write!(f, "partial"),
         }
     }
 }

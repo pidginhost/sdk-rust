@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**cloud_buckets_list**](CloudApi.md#cloud_buckets_list) | **GET** /api/cloud/buckets/ | 
 [**cloud_buckets_resize_create**](CloudApi.md#cloud_buckets_resize_create) | **POST** /api/cloud/buckets/{id}/resize/ | 
 [**cloud_buckets_retrieve**](CloudApi.md#cloud_buckets_retrieve) | **GET** /api/cloud/buckets/{id}/ | 
+[**cloud_buckets_retry_provision_create**](CloudApi.md#cloud_buckets_retry_provision_create) | **POST** /api/cloud/buckets/{id}/retry-provision/ | 
 [**cloud_buckets_visibility_create**](CloudApi.md#cloud_buckets_visibility_create) | **POST** /api/cloud/buckets/{id}/visibility/ | 
 [**cloud_firewall_rules_set_create**](CloudApi.md#cloud_firewall_rules_set_create) | **POST** /api/cloud/firewall-rules-set/ | 
 [**cloud_firewall_rules_set_destroy**](CloudApi.md#cloud_firewall_rules_set_destroy) | **DELETE** /api/cloud/firewall-rules-set/{id}/ | 
@@ -385,6 +386,36 @@ Name | Type | Description  | Required | Notes
 
 
 Adds :class:`~account.iam_enforcement.IAMActionPermission` as an intersection with the route's existing permission classes (spec §6).  Detail routes (``self.detail``) defer the role/scope check to ``has_object_permission`` so the account-scoped ``get_object`` answers 404 for foreign IDs before any role denial; every other route enforces in ``has_permission``. A detail action that never calls ``get_object`` would skip enforcement — the route probes pin the denial for each route.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **i32** | A unique integer value identifying this S3 bucket. | [required] |
+
+### Return type
+
+[**models::Bucket**](Bucket.md)
+
+### Authorization
+
+[tokenAuth](../README.md#tokenAuth), [cookieAuth](../README.md#cookieAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## cloud_buckets_retry_provision_create
+
+> models::Bucket cloud_buckets_retry_provision_create(id)
+
+
+Retry a bucket that could not be created
 
 ### Parameters
 

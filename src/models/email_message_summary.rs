@@ -15,17 +15,24 @@ use serde::{Deserialize, Serialize};
 pub struct EmailMessageSummary {
     #[serde(rename = "message_id")]
     pub message_id: String,
+    #[serde(rename = "recipient")]
+    pub recipient: String,
     #[serde(rename = "status")]
-    pub status: String,
+    pub status: models::EmailMessageStatusEnum,
+    /// Why the message is delayed or was not delivered. Empty otherwise.
+    #[serde(rename = "reason")]
+    pub reason: String,
     #[serde(rename = "last_event_at")]
     pub last_event_at: String,
 }
 
 impl EmailMessageSummary {
-    pub fn new(message_id: String, status: String, last_event_at: String) -> EmailMessageSummary {
+    pub fn new(message_id: String, recipient: String, status: models::EmailMessageStatusEnum, reason: String, last_event_at: String) -> EmailMessageSummary {
         EmailMessageSummary {
             message_id,
+            recipient,
             status,
+            reason,
             last_event_at,
         }
     }

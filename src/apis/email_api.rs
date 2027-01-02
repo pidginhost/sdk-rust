@@ -50,10 +50,10 @@ pub enum EmailDomainsCreateError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`email_domains_inbound_routes_create`]
+/// struct for typed errors of method [`email_domains_destroy`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
-pub enum EmailDomainsInboundRoutesCreateError {
+pub enum EmailDomainsDestroyError {
     UnknownValue(serde_json::Value),
 }
 
@@ -85,13 +85,6 @@ pub enum EmailDomainsRotateDkimCreateError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`email_domains_toggle_inbound_create`]
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(untagged)]
-pub enum EmailDomainsToggleInboundCreateError {
-    UnknownValue(serde_json::Value),
-}
-
 /// struct for typed errors of method [`email_domains_verify_create`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -99,31 +92,10 @@ pub enum EmailDomainsVerifyCreateError {
     UnknownValue(serde_json::Value),
 }
 
-/// struct for typed errors of method [`email_inbound_routes_create`]
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(untagged)]
-pub enum EmailInboundRoutesCreateError {
-    UnknownValue(serde_json::Value),
-}
-
-/// struct for typed errors of method [`email_inbound_routes_destroy`]
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(untagged)]
-pub enum EmailInboundRoutesDestroyError {
-    UnknownValue(serde_json::Value),
-}
-
 /// struct for typed errors of method [`email_inbound_routes_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum EmailInboundRoutesListError {
-    UnknownValue(serde_json::Value),
-}
-
-/// struct for typed errors of method [`email_inbound_routes_partial_update`]
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(untagged)]
-pub enum EmailInboundRoutesPartialUpdateError {
     UnknownValue(serde_json::Value),
 }
 
@@ -173,6 +145,7 @@ pub enum EmailSandboxAddressesRetrieveError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum EmailSendCreateError {
+    Status503(models::EmailSendFailure),
     UnknownValue(serde_json::Value),
 }
 
@@ -208,20 +181,6 @@ pub enum EmailServicesChangeTierPartialUpdateError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum EmailServicesCreateError {
-    UnknownValue(serde_json::Value),
-}
-
-/// struct for typed errors of method [`email_services_dedicated_ip_create`]
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(untagged)]
-pub enum EmailServicesDedicatedIpCreateError {
-    UnknownValue(serde_json::Value),
-}
-
-/// struct for typed errors of method [`email_services_dedicated_ip_destroy`]
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(untagged)]
-pub enum EmailServicesDedicatedIpDestroyError {
     UnknownValue(serde_json::Value),
 }
 
@@ -593,13 +552,12 @@ pub async fn email_domains_create(configuration: &configuration::Configuration, 
 }
 
 /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-pub async fn email_domains_inbound_routes_create(configuration: &configuration::Configuration, domain_pk: i32, inbound_route_create_request: models::InboundRouteCreateRequest) -> Result<models::InboundRouteWriteResponse, Error<EmailDomainsInboundRoutesCreateError>> {
+pub async fn email_domains_destroy(configuration: &configuration::Configuration, id: i32) -> Result<(), Error<EmailDomainsDestroyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
-    let p_path_domain_pk = domain_pk;
-    let p_body_inbound_route_create_request = inbound_route_create_request;
+    let p_path_id = id;
 
-    let uri_str = format!("{}/api/email/domains/{domain_pk}/inbound_routes/", configuration.base_path, domain_pk=p_path_domain_pk);
-    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+    let uri_str = format!("{}/api/email/domains/{id}/", configuration.base_path, id=p_path_id);
+    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -612,34 +570,22 @@ pub async fn email_domains_inbound_routes_create(configuration: &configuration::
         };
         req_builder = req_builder.header("Authorization", value);
     };
-    req_builder = req_builder.json(&p_body_inbound_route_create_request);
 
     let req = req_builder.build()?;
     let resp = configuration.client.execute(req).await?;
 
     let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
 
     if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::InboundRouteWriteResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::InboundRouteWriteResponse`")))),
-        }
+        Ok(())
     } else {
         let content = resp.text().await?;
-        let entity: Option<EmailDomainsInboundRoutesCreateError> = serde_json::from_str(&content).ok();
+        let entity: Option<EmailDomainsDestroyError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
 
-/// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+/// Inbound mail is not offered. Routes saved earlier stay readable.
 pub async fn email_domains_inbound_routes_list(configuration: &configuration::Configuration, domain_pk: i32, page: Option<i32>) -> Result<models::PaginatedInboundRouteList, Error<EmailDomainsInboundRoutesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_domain_pk = domain_pk;
@@ -781,7 +727,7 @@ pub async fn email_domains_retrieve(configuration: &configuration::Configuration
     }
 }
 
-/// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+/// Create a new DKIM key. The old one signs mail until the new DNS record is verified.  With manual DNS, publish the returned `dkim_record` under the new `dkim_selector`, then call verify. Keep the record of `dkim_previous_selector` until `dkim_previous_retire_at`.
 pub async fn email_domains_rotate_dkim_create(configuration: &configuration::Configuration, id: i32) -> Result<models::SendingDomain, Error<EmailDomainsRotateDkimCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id = id;
@@ -822,53 +768,6 @@ pub async fn email_domains_rotate_dkim_create(configuration: &configuration::Con
     } else {
         let content = resp.text().await?;
         let entity: Option<EmailDomainsRotateDkimCreateError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent { status, content, entity }))
-    }
-}
-
-/// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-pub async fn email_domains_toggle_inbound_create(configuration: &configuration::Configuration, id: i32, toggle_inbound_request: Option<models::ToggleInboundRequest>) -> Result<models::SendingDomain, Error<EmailDomainsToggleInboundCreateError>> {
-    // add a prefix to parameters to efficiently prevent name collisions
-    let p_path_id = id;
-    let p_body_toggle_inbound_request = toggle_inbound_request;
-
-    let uri_str = format!("{}/api/email/domains/{id}/toggle_inbound/", configuration.base_path, id=p_path_id);
-    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
-
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref apikey) = configuration.api_key {
-        let key = apikey.key.clone();
-        let value = match apikey.prefix {
-            Some(ref prefix) => format!("{} {}", prefix, key),
-            None => key,
-        };
-        req_builder = req_builder.header("Authorization", value);
-    };
-    req_builder = req_builder.json(&p_body_toggle_inbound_request);
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::SendingDomain`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::SendingDomain`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<EmailDomainsToggleInboundCreateError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -918,87 +817,7 @@ pub async fn email_domains_verify_create(configuration: &configuration::Configur
     }
 }
 
-/// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-pub async fn email_inbound_routes_create(configuration: &configuration::Configuration, inbound_route_create_request: models::InboundRouteCreateRequest) -> Result<models::InboundRouteWriteResponse, Error<EmailInboundRoutesCreateError>> {
-    // add a prefix to parameters to efficiently prevent name collisions
-    let p_body_inbound_route_create_request = inbound_route_create_request;
-
-    let uri_str = format!("{}/api/email/inbound_routes/", configuration.base_path);
-    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
-
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref apikey) = configuration.api_key {
-        let key = apikey.key.clone();
-        let value = match apikey.prefix {
-            Some(ref prefix) => format!("{} {}", prefix, key),
-            None => key,
-        };
-        req_builder = req_builder.header("Authorization", value);
-    };
-    req_builder = req_builder.json(&p_body_inbound_route_create_request);
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::InboundRouteWriteResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::InboundRouteWriteResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<EmailInboundRoutesCreateError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent { status, content, entity }))
-    }
-}
-
-/// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-pub async fn email_inbound_routes_destroy(configuration: &configuration::Configuration, id: i32) -> Result<(), Error<EmailInboundRoutesDestroyError>> {
-    // add a prefix to parameters to efficiently prevent name collisions
-    let p_path_id = id;
-
-    let uri_str = format!("{}/api/email/inbound_routes/{id}/", configuration.base_path, id=p_path_id);
-    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
-
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref apikey) = configuration.api_key {
-        let key = apikey.key.clone();
-        let value = match apikey.prefix {
-            Some(ref prefix) => format!("{} {}", prefix, key),
-            None => key,
-        };
-        req_builder = req_builder.header("Authorization", value);
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-
-    if !status.is_client_error() && !status.is_server_error() {
-        Ok(())
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<EmailInboundRoutesDestroyError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent { status, content, entity }))
-    }
-}
-
-/// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+/// Inbound mail is not offered. Routes saved earlier stay readable.
 pub async fn email_inbound_routes_list(configuration: &configuration::Configuration, page: Option<i32>) -> Result<models::PaginatedInboundRouteList, Error<EmailInboundRoutesListError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_page = page;
@@ -1046,54 +865,7 @@ pub async fn email_inbound_routes_list(configuration: &configuration::Configurat
     }
 }
 
-/// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-pub async fn email_inbound_routes_partial_update(configuration: &configuration::Configuration, id: i32, patched_inbound_route_create_request: Option<models::PatchedInboundRouteCreateRequest>) -> Result<models::InboundRouteWriteResponse, Error<EmailInboundRoutesPartialUpdateError>> {
-    // add a prefix to parameters to efficiently prevent name collisions
-    let p_path_id = id;
-    let p_body_patched_inbound_route_create_request = patched_inbound_route_create_request;
-
-    let uri_str = format!("{}/api/email/inbound_routes/{id}/", configuration.base_path, id=p_path_id);
-    let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
-
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref apikey) = configuration.api_key {
-        let key = apikey.key.clone();
-        let value = match apikey.prefix {
-            Some(ref prefix) => format!("{} {}", prefix, key),
-            None => key,
-        };
-        req_builder = req_builder.header("Authorization", value);
-    };
-    req_builder = req_builder.json(&p_body_patched_inbound_route_create_request);
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::InboundRouteWriteResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::InboundRouteWriteResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<EmailInboundRoutesPartialUpdateError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent { status, content, entity }))
-    }
-}
-
-/// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
+/// Inbound mail is not offered. Routes saved earlier stay readable.
 pub async fn email_inbound_routes_retrieve(configuration: &configuration::Configuration, id: i32) -> Result<models::InboundRoute, Error<EmailInboundRoutesRetrieveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_id = id;
@@ -1138,8 +910,8 @@ pub async fn email_inbound_routes_retrieve(configuration: &configuration::Config
     }
 }
 
-/// Look up a single message via Postal v3 legacy API using the server's own token.
-pub async fn email_messages_retrieve(configuration: &configuration::Configuration, message_id: &str) -> Result<std::collections::HashMap<String, serde_json::Value>, Error<EmailMessagesRetrieveError>> {
+/// Show what happened to one message.
+pub async fn email_messages_retrieve(configuration: &configuration::Configuration, message_id: &str) -> Result<models::EmailMessageDetail, Error<EmailMessagesRetrieveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_message_id = message_id;
 
@@ -1173,8 +945,8 @@ pub async fn email_messages_retrieve(configuration: &configuration::Configuratio
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `std::collections::HashMap&lt;String, serde_json::Value&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `std::collections::HashMap&lt;String, serde_json::Value&gt;`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::EmailMessageDetail`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::EmailMessageDetail`")))),
         }
     } else {
         let content = resp.text().await?;
@@ -1631,96 +1403,6 @@ pub async fn email_services_create(configuration: &configuration::Configuration,
 }
 
 /// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-pub async fn email_services_dedicated_ip_create(configuration: &configuration::Configuration, id: i32) -> Result<models::EmailService, Error<EmailServicesDedicatedIpCreateError>> {
-    // add a prefix to parameters to efficiently prevent name collisions
-    let p_path_id = id;
-
-    let uri_str = format!("{}/api/email/services/{id}/dedicated_ip/", configuration.base_path, id=p_path_id);
-    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
-
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref apikey) = configuration.api_key {
-        let key = apikey.key.clone();
-        let value = match apikey.prefix {
-            Some(ref prefix) => format!("{} {}", prefix, key),
-            None => key,
-        };
-        req_builder = req_builder.header("Authorization", value);
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::EmailService`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::EmailService`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<EmailServicesDedicatedIpCreateError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent { status, content, entity }))
-    }
-}
-
-/// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
-pub async fn email_services_dedicated_ip_destroy(configuration: &configuration::Configuration, id: i32) -> Result<models::EmailService, Error<EmailServicesDedicatedIpDestroyError>> {
-    // add a prefix to parameters to efficiently prevent name collisions
-    let p_path_id = id;
-
-    let uri_str = format!("{}/api/email/services/{id}/dedicated_ip/", configuration.base_path, id=p_path_id);
-    let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
-
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref apikey) = configuration.api_key {
-        let key = apikey.key.clone();
-        let value = match apikey.prefix {
-            Some(ref prefix) => format!("{} {}", prefix, key),
-            None => key,
-        };
-        req_builder = req_builder.header("Authorization", value);
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::EmailService`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::EmailService`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<EmailServicesDedicatedIpDestroyError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent { status, content, entity }))
-    }
-}
-
-/// Intersect the beta gate and IAM with the configured API permissions.  Keeping the gate additive preserves authentication, custom-token scope, and OAuth scope checks when the customer-facing feature flag is open. Per-action permission overrides (the staff-only restore action) remain in the same intersection.
 pub async fn email_services_domains_create(configuration: &configuration::Configuration, service_pk: i32, domain_add_request: models::DomainAddRequest) -> Result<models::SendingDomain, Error<EmailServicesDomainsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_service_pk = service_pk;
@@ -1864,12 +1546,13 @@ pub async fn email_services_list(configuration: &configuration::Configuration, p
     }
 }
 
-/// List recently observed messages for a customer's email service.  Postal v3 legacy API exposes per-message lookups only; phclient builds the list locally from webhook events. Each message_id is deduped, keeping the most recent event_type as the message status.
-pub async fn email_services_messages_retrieve(configuration: &configuration::Configuration, service_pk: i32, page: Option<i32>, per_page: Option<i32>) -> Result<models::EmailMessageList, Error<EmailServicesMessagesRetrieveError>> {
+/// List the messages an email service sent in the last 90 days, one row per recipient.
+pub async fn email_services_messages_retrieve(configuration: &configuration::Configuration, service_pk: i32, page: Option<i32>, per_page: Option<i32>, recipient: Option<&str>) -> Result<models::EmailMessageList, Error<EmailServicesMessagesRetrieveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_service_pk = service_pk;
     let p_query_page = page;
     let p_query_per_page = per_page;
+    let p_query_recipient = recipient;
 
     let uri_str = format!("{}/api/email/services/{service_pk}/messages/", configuration.base_path, service_pk=p_path_service_pk);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -1879,6 +1562,9 @@ pub async fn email_services_messages_retrieve(configuration: &configuration::Con
     }
     if let Some(ref param_value) = p_query_per_page {
         req_builder = req_builder.query(&[("per_page", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_recipient {
+        req_builder = req_builder.query(&[("recipient", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());

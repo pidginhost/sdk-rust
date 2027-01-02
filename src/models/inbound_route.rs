@@ -21,26 +21,26 @@ pub struct InboundRoute {
     pub pattern: String,
     #[serde(rename = "mode")]
     pub mode: models::ModeEnum,
-    #[serde(rename = "webhook_url", skip_serializing_if = "Option::is_none")]
-    pub webhook_url: Option<String>,
-    #[serde(rename = "forward_to", skip_serializing_if = "Option::is_none")]
-    pub forward_to: Option<String>,
-    #[serde(rename = "active", skip_serializing_if = "Option::is_none")]
-    pub active: Option<bool>,
+    #[serde(rename = "webhook_url")]
+    pub webhook_url: String,
+    #[serde(rename = "forward_to")]
+    pub forward_to: String,
+    #[serde(rename = "active")]
+    pub active: bool,
     #[serde(rename = "created_at")]
     pub created_at: String,
 }
 
 impl InboundRoute {
-    pub fn new(id: i32, domain: i32, pattern: String, mode: models::ModeEnum, created_at: String) -> InboundRoute {
+    pub fn new(id: i32, domain: i32, pattern: String, mode: models::ModeEnum, webhook_url: String, forward_to: String, active: bool, created_at: String) -> InboundRoute {
         InboundRoute {
             id,
             domain,
             pattern,
             mode,
-            webhook_url: None,
-            forward_to: None,
-            active: None,
+            webhook_url,
+            forward_to,
+            active,
             created_at,
         }
     }

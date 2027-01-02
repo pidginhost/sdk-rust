@@ -13,20 +13,25 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EmailSendResponse {
-    #[serde(rename = "message_id", deserialize_with = "Option::deserialize")]
-    pub message_id: Option<serde_json::Value>,
+    /// Id of the message to the first recipient.
+    #[serde(rename = "message_id")]
+    pub message_id: String,
     #[serde(rename = "queued_at")]
     pub queued_at: String,
+    /// Partial means that some recipients were refused. See messages.  * `queued` - queued * `partial` - partial
     #[serde(rename = "status")]
     pub status: models::EmailSendResponseStatusEnum,
+    #[serde(rename = "messages")]
+    pub messages: Vec<models::SentMessage>,
 }
 
 impl EmailSendResponse {
-    pub fn new(message_id: Option<serde_json::Value>, queued_at: String, status: models::EmailSendResponseStatusEnum) -> EmailSendResponse {
+    pub fn new(message_id: String, queued_at: String, status: models::EmailSendResponseStatusEnum, messages: Vec<models::SentMessage>) -> EmailSendResponse {
         EmailSendResponse {
             message_id,
             queued_at,
             status,
+            messages,
         }
     }
 }

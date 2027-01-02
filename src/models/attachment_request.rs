@@ -17,6 +17,7 @@ pub struct AttachmentRequest {
     pub name: String,
     #[serde(rename = "content_type")]
     pub content_type: String,
+    /// The file, encoded in base64.
     #[serde(rename = "data")]
     pub data: String,
 }

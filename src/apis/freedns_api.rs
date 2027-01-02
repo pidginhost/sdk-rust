@@ -22,6 +22,13 @@ pub enum FreednsDnsActivateCreateError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`freedns_dns_add_domain_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum FreednsDnsAddDomainCreateError {
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`freedns_dns_add_record_create`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -43,6 +50,13 @@ pub enum FreednsDnsDeleteRecordCreateError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`freedns_dns_external_domains_list`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum FreednsDnsExternalDomainsListError {
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`freedns_dns_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -54,6 +68,13 @@ pub enum FreednsDnsListError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum FreednsDnsRecordsListError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`freedns_dns_remove_domain_create`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum FreednsDnsRemoveDomainCreateError {
     UnknownValue(serde_json::Value),
 }
 
@@ -100,6 +121,52 @@ pub async fn freedns_dns_activate_create(configuration: &configuration::Configur
     } else {
         let content = resp.text().await?;
         let entity: Option<FreednsDnsActivateCreateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Add a domain registered elsewhere. Set the returned nameservers at its registrar, or publish the TXT record first if the domain already has working DNS. We check every ten minutes and then create the zone. Repeat the call to read the same request again.
+pub async fn freedns_dns_add_domain_create(configuration: &configuration::Configuration, add_external_domain_request: models::AddExternalDomainRequest) -> Result<models::ExternalDomain, Error<FreednsDnsAddDomainCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_add_external_domain_request = add_external_domain_request;
+
+    let uri_str = format!("{}/api/freedns/dns/add-domain/", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    req_builder = req_builder.json(&p_body_add_external_domain_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ExternalDomain`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ExternalDomain`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<FreednsDnsAddDomainCreateError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -250,6 +317,49 @@ pub async fn freedns_dns_delete_record_create(configuration: &configuration::Con
     }
 }
 
+/// List the domains registered elsewhere that you added, with the nameservers each one needs.
+pub async fn freedns_dns_external_domains_list(configuration: &configuration::Configuration, ) -> Result<Vec<models::ExternalDomain>, Error<FreednsDnsExternalDomainsListError>> {
+
+    let uri_str = format!("{}/api/freedns/dns/external-domains/", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::ExternalDomain&gt;`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::ExternalDomain&gt;`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<FreednsDnsExternalDomainsListError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 /// List all domains with active FreeDNS for the authenticated user.
 pub async fn freedns_dns_list(configuration: &configuration::Configuration, ) -> Result<Vec<models::FreeDnsDomain>, Error<FreednsDnsListError>> {
 
@@ -337,6 +447,52 @@ pub async fn freedns_dns_records_list(configuration: &configuration::Configurati
     } else {
         let content = resp.text().await?;
         let entity: Option<FreednsDnsRecordsListError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+/// Remove a domain you added, with its DNS zone, or cancel its request.
+pub async fn freedns_dns_remove_domain_create(configuration: &configuration::Configuration, remove_external_domain_request: models::RemoveExternalDomainRequest) -> Result<models::RemoveExternalDomainResponse, Error<FreednsDnsRemoveDomainCreateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_remove_external_domain_request = remove_external_domain_request;
+
+    let uri_str = format!("{}/api/freedns/dns/remove-domain/", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    req_builder = req_builder.json(&p_body_remove_external_domain_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::RemoveExternalDomainResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::RemoveExternalDomainResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<FreednsDnsRemoveDomainCreateError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

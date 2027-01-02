@@ -12,15 +12,23 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct ToggleInboundRequest {
-    #[serde(rename = "enable", skip_serializing_if = "Option::is_none")]
-    pub enable: Option<bool>,
+pub struct SentMessage {
+    #[serde(rename = "address")]
+    pub address: String,
+    /// Id of the message to this recipient in the message history.
+    #[serde(rename = "message_id")]
+    pub message_id: String,
+    /// An unknown message may have been sent. Check the history before you send it again.  * `queued` - queued * `failed` - failed * `unknown` - unknown
+    #[serde(rename = "status")]
+    pub status: models::SentMessageStatusEnum,
 }
 
-impl ToggleInboundRequest {
-    pub fn new() -> ToggleInboundRequest {
-        ToggleInboundRequest {
-            enable: None,
+impl SentMessage {
+    pub fn new(address: String, message_id: String, status: models::SentMessageStatusEnum) -> SentMessage {
+        SentMessage {
+            address,
+            message_id,
+            status,
         }
     }
 }
